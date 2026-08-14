@@ -1,0 +1,6 @@
+.build.log
+.git.log
+.probe.txt
+dist
+dist_stale_bak
+dist_stale_bak3

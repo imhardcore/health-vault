@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "product": "个人病例与健康管理系统",
+    "designer": "颜好看",
+    "date": "2026-08-12",
+    "register": "product",
+    "platform": "adaptive-pwa",
+    "variance": 5,
+    "motion": 4,
+    "density": 4,
+    "iconLibrary": "lucide-react"
+  },
+  "color": {
+    "bg":          { "value": "#f6f8fa", "type": "color", "layer": "A1" },
+    "surface":     { "value": "#ffffff", "type": "color", "layer": "A1" },
+    "surface-warm":{ "value": "#f1f5f9", "type": "color", "layer": "B" },
+    "fg":          { "value": "#0f1c2e", "type": "color", "layer": "A1" },
+    "fg-2":        { "value": "#334155", "type": "color", "layer": "B" },
+    "muted":       { "value": "#5b6b7d", "type": "color", "layer": "A1" },
+    "meta":        { "value": "#94a3b8", "type": "color", "layer": "B" },
+    "border":      { "value": "#e2e8f0", "type": "color", "layer": "A1" },
+    "border-soft": { "value": "#eef2f6", "type": "color", "layer": "B" },
+    "accent":      { "value": "#0d9488", "type": "color", "layer": "A1" },
+    "accent-on":   { "value": "#ffffff", "type": "color", "layer": "A2" },
+    "accent-hover":{ "value": "#0f766e", "type": "color", "layer": "A2" },
+    "accent-active":{ "value": "#115e59", "type": "color", "layer": "A2" },
+    "accent-soft": { "value": "#ccfbf1", "type": "color", "layer": "C" },
+    "success":     { "value": "#16a34a", "type": "color", "layer": "A2" },
+    "success-soft":{ "value": "#dcfce7", "type": "color", "layer": "C" },
+    "warn":        { "value": "#d97706", "type": "color", "layer": "A2" },
+    "warn-soft":   { "value": "#fef3c7", "type": "color", "layer": "C" },
+    "danger":      { "value": "#dc2626", "type": "color", "layer": "A2" },
+    "danger-soft": { "value": "#fee2e2", "type": "color", "layer": "C" },
+    "info":        { "value": "#2563eb", "type": "color", "layer": "A2" },
+    "info-soft":   { "value": "#dbeafe", "type": "color", "layer": "C" }
+  },
+  "colorDark": {
+    "bg":          { "value": "#0b1220", "type": "color" },
+    "surface":     { "value": "#131c2e", "type": "color" },
+    "surface-warm":{ "value": "#1b2638", "type": "color" },
+    "fg":          { "value": "#e8eef5", "type": "color" },
+    "fg-2":        { "value": "#c2cdda", "type": "color" },
+    "muted":       { "value": "#8a99ab", "type": "color" },
+    "meta":        { "value": "#5b6b7d", "type": "color" },
+    "border":      { "value": "rgba(255,255,255,0.09)", "type": "color" },
+    "border-soft": { "value": "rgba(255,255,255,0.05)", "type": "color" },
+    "accent":      { "value": "#2dd4bf", "type": "color" },
+    "accent-on":   { "value": "#042f2a", "type": "color" },
+    "accent-hover":{ "value": "#14b8a6", "type": "color" },
+    "accent-active":{ "value": "#0d9488", "type": "color" },
+    "accent-soft": { "value": "#0f3b38", "type": "color" },
+    "success":     { "value": "#22c55e", "type": "color" },
+    "warn":        { "value": "#f59e0b", "type": "color" },
+    "danger":      { "value": "#f87171", "type": "color" },
+    "success-soft":{ "value": "#12351f", "type": "color" },
+    "warn-soft":   { "value": "#3a2a08", "type": "color" },
+    "danger-soft": { "value": "#3b1717", "type": "color" },
+    "info":        { "value": "#60a5fa", "type": "color" },
+    "info-soft":   { "value": "#152845", "type": "color" }
+  },
+  "font": {
+    "family": {
+      "display": { "value": "Inter, Noto Sans SC, -apple-system, sans-serif", "type": "fontFamily" },
+      "body":    { "value": "Inter, Noto Sans SC, -apple-system, sans-serif", "type": "fontFamily" },
+      "mono":    { "value": "JetBrains Mono, Fira Code, monospace", "type": "fontFamily" }
+    },
+    "size": {
+      "xs":  { "value": "12px", "type": "dimension" },
+      "sm":  { "value": "14px", "type": "dimension" },
+      "base":{ "value": "16px", "type": "dimension" },
+      "lg":  { "value": "18px", "type": "dimension" },
+      "xl":  { "value": "20px", "type": "dimension" },
+      "2xl": { "value": "24px", "type": "dimension" },
+      "3xl": { "value": "32px", "type": "dimension" },
+      "4xl": { "value": "40px", "type": "dimension" }
+    }
+  },
+  "radius": {
+    "sm":   { "value": "8px", "type": "dimension" },
+    "md":   { "value": "12px", "type": "dimension" },
+    "lg":   { "value": "16px", "type": "dimension" },
+    "pill": { "value": "9999px", "type": "dimension" }
+  },
+  "space": {
+    "1": { "value": "4px", "type": "dimension" },
+    "2": { "value": "8px", "type": "dimension" },
+    "3": { "value": "12px", "type": "dimension" },
+    "4": { "value": "16px", "type": "dimension" },
+    "5": { "value": "20px", "type": "dimension" },
+    "6": { "value": "24px", "type": "dimension" },
+    "8": { "value": "32px", "type": "dimension" },
+    "10":{ "value": "40px", "type": "dimension" },
+    "12":{ "value": "48px", "type": "dimension" }
+  },
+  "motion": {
+    "fast": { "value": "150ms", "type": "duration" },
+    "base": { "value": "200ms", "type": "duration" },
+    "slow": { "value": "300ms", "type": "duration" },
+    "ease": { "value": "cubic-bezier(0.2,0,0,1)", "type": "cubicBezier" }
+  },
+  "shadow": {
+    "flat":   { "value": "none", "type": "boxShadow" },
+    "ring":   { "value": "0 0 0 1px var(--border)", "type": "boxShadow" },
+    "raised": { "value": "0 1px 2px rgba(15,28,46,0.04), 0 4px 12px rgba(15,28,46,0.06)", "type": "boxShadow" },
+    "overlay":{ "value": "0 8px 32px rgba(15,28,46,0.14)", "type": "boxShadow", "dark": "0 12px 40px rgba(0,0,0,0.55)" }
+  },
+  "scrim": {
+    "light": { "value": "rgba(15,28,46,0.45)", "type": "color" },
+    "dark":  { "value": "rgba(3,7,18,0.62)", "type": "color" }
+  },
+  "layout": {
+    "container-max": { "value": "1200px", "type": "dimension" },
+    "gutter-mobile": { "value": "12px", "type": "dimension" },
+    "gutter-tablet": { "value": "16px", "type": "dimension" },
+    "gutter-desktop":{ "value": "24px", "type": "dimension" },
+    "section-y-phone": { "value": "32px", "type": "dimension" },
+    "section-y-tablet": { "value": "48px", "type": "dimension" },
+    "section-y-desktop":{ "value": "80px", "type": "dimension" }
+  },
+  "focusRing": {
+    "light": { "value": "0 0 0 3px rgba(13,148,136,0.35)", "type": "boxShadow" },
+    "dark":  { "value": "0 0 0 3px rgba(45,212,191,0.40)", "type": "boxShadow" }
+  }
+}

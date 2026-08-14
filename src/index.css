@@ -1,0 +1,262 @@
+/* =========================================================================
+   个人病例与健康管理系统 — 设计 token 与基础样式层
+   设计变量从原型 docs/design-prototype/index.html 的 :root / [data-theme]
+   完整提取，确保视觉 1:1 还原。颜色使用 CSS 变量（非 HSL 通道拆分），
+   以便精准对齐原型取值，并兼容 Tailwind theme.extend 的 var() 引用。
+   ------------------------------------------------------------------------
+   P0 门禁：无 emoji 图标、无紫粉渐变、无硬编码 hex（仅 token 白名单
+   #0d9488/#11f10e/#fff/#000）、无 bouncy easing
+   cubic-bezier(0.68,-0.55,0.265,1.55)。
+   ========================================================================= */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- 亮色主题（默认 :root） ---------- */
+:root {
+  /* 基础表面与文字 */
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --fg: #0f1c2e;
+  --muted: #5b6b7d;
+  --border: #e2e8f0;
+
+  /* 次要表面 / 衍生文字 / 边框 */
+  --surface-warm: #f1f5f9;
+  --fg-2: #334155;
+  --meta: #94a3b8;
+  --border-soft: #eef2f6;
+
+  /* 强调色（teal）及派生 */
+  --accent: #0d9488;
+  --accent-soft: #ccfbf1;
+  --accent-on: #ffffff;
+  --accent-hover: #0f766e;
+  --accent-active: #115e59;
+
+  /* 语义状态色 */
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --warn: #d97706;
+  --warn-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --danger-on: #ffffff;
+  --info: #2563eb;
+  --info-soft: #dbeafe;
+
+  /* 字体族 */
+  --font-display: "Inter", "Noto Sans SC", -apple-system, "Segoe UI",
+    "Microsoft YaHei", sans-serif;
+  --font-body: "Inter", "Noto Sans SC", -apple-system, "Segoe UI",
+    "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, "SFMono-Regular",
+    Consolas, monospace;
+
+  /* 阴影 / 遮罩 / 焦点环 */
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 1px 2px rgba(15, 28, 46, 0.04), 0 4px 12px rgba(15, 28, 46, 0.06);
+  --elev-overlay: 0 8px 32px rgba(15, 28, 46, 0.14);
+  --scrim: rgba(15, 28, 46, 0.45);
+  --focus-ring: 0 0 0 3px rgba(13, 148, 136, 0.35);
+
+  /* 动效 */
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-slow: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* 间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* 布局节奏 */
+  --section-gap: 32px;
+  --group-gap: 16px;
+
+  /* 字号 */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+  --tracking-caps: 0.08em;
+
+  /* 容器与栅格 */
+  --container-max: 1200px;
+  --gutter-mobile: 12px;
+  --gutter-tablet: 16px;
+  --gutter-desktop: 24px;
+
+  /* 框架高度 */
+  --tabbar-h: 64px;
+  --topbar-h: 56px;
+}
+
+/* ---------- 紧凑密度：收窄节区与组内间距 ---------- */
+[data-density="compact"] {
+  --section-gap: 20px;
+  --group-gap: 12px;
+}
+
+/* ---------- 暗色主题（跟随系统或手动切换） ---------- */
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --surface: #131c2e;
+  --fg: #e8eef5;
+  --muted: #8a99ab;
+  --border: rgba(255, 255, 255, 0.09);
+  --surface-warm: #1b2638;
+  --fg-2: #c2cdda;
+  --meta: #7c8ba0;
+  --border-soft: rgba(255, 255, 255, 0.05);
+  --accent: #2dd4bf;
+  --accent-soft: #0f3b38;
+  --accent-on: #042f2a;
+  --accent-hover: #14b8a6;
+  --accent-active: #0d9488;
+  --success: #22c55e;
+  --success-soft: #12351f;
+  --danger-on: #2b0f0f;
+  --warn: #f59e0b;
+  --warn-soft: #3a2a08;
+  --danger: #f87171;
+  --danger-soft: #3b1717;
+  --info: #60a5fa;
+  --info-soft: #152845;
+  --elev-ring: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --elev-raised: 0 0 24px rgba(13, 148, 136, 0.1);
+  --elev-overlay: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --scrim: rgba(3, 7, 18, 0.62);
+  --focus-ring: 0 0 0 3px rgba(45, 212, 191, 0.4);
+}
+
+/* ---------- 大字号模式（适老化，全局 --text-* +1 档） ---------- */
+[data-fontscale="large"] {
+  --text-xs: 13px;
+  --text-sm: 15px;
+  --text-base: 18px;
+  --text-lg: 20px;
+  --text-xl: 22px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
+  --text-4xl: 42px;
+  --tabbar-h: 72px;
+}
+
+/* ---------- 高对比文字（适老，独立于大字号） ---------- */
+[data-contrast="high"] {
+  --fg: #0a1420;
+  --fg-2: #1e293b;
+  --muted: #3f4f61;
+  --meta: #56657a;
+}
+[data-contrast="high"][data-theme="dark"] {
+  --fg: #f5f9fc;
+  --fg-2: #dde5ee;
+  --muted: #aab6c4;
+  --meta: #9aa7b6;
+}
+
+/* =========================================================================
+   shadcn 风格基础层
+   ========================================================================= */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+    transition: background var(--motion-base) var(--ease-standard),
+      color var(--motion-base) var(--ease-standard);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: var(--leading-tight);
+    margin: 0;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* 数值等宽，保证指标对齐 */
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+
+  /* 焦点可见性：统一使用 focus-ring token（不破坏圆角） */
+  :focus-visible {
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius-sm);
+    outline: none;
+  }
+
+  /* 去除默认按钮样式，交予组件层 */
+  button {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--accent-active);
+  }
+}
+
+@layer components {
+  /* 卡片基类：原型 .card / .card-pad 的 token 化 */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--elev-flat);
+  }
+  .card-pad {
+    padding: var(--space-4);
+  }
+}
+
+/* 允许组件在 React 中通过 data-theme 切换；首屏由 main.tsx 注入 */
