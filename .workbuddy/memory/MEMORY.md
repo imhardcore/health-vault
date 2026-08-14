@@ -30,3 +30,7 @@
 - 杨总效率优先，直接给结论；关键决策才打断拍板。
 - **团队派发纪律（杨总 2026-08-13 问责）**：原型 HTML / 具体实现类工作必须派发给团队角色（前端工程师 贾思敏 等）执行，总监只做验收与决策，**禁止总监裸奔直接改原型**。验收中发现的一行级微小 bug（如选择器笔误）可由总监直接修正，但须向杨总透明说明。
 - **后台任务必须前台提示（杨总 2026-08-13 10:39 拍板）**：凡启动后台任务（Bash run_in_background）或派发子 agent（Agent），必须在该轮回复中明确告知杨总「正在跑什么 / 预计时长 / 完成会怎样」，否则杨总会误判工作卡死。后台任务结束（或子 agent 回传）后，总监**必须回头核实真实结果再汇报**，不得只说「会通知我」就置之不理——本会话曾因此把「安装失败」误报成「安装进行中」，已更正。
+
+## 新增功能（2026-08-14 实现，待联调）
+- **手机扫码拍照 → AI 识别写库**：WebRTC P2P(PeerJS) 传图 + 识别后端 **腾讯云 OCR（ExtractDocMulti 文档抽取多模态版，方式 B，已脱离混元）**，经 Netlify Function 桥接、TC3 签名、密钥 env 化（`TENCENT_SECRET_ID`/`TENCENT_SECRET_KEY`，来自 `E:/Coding/SecretKey.csv`）。写库入口是**单一** `addRecord(domain, {memberId,...})`；真实 Zod 字段名 dose/startAt/note、metric 用 kind 枚举+measuredAt、record 按 kind 判别联合。映射层在 `netlify/functions/analyze.ts`（OCR 结构化→我们 schema，最长别名优先匹配）。Spec/可行性/验收见 `docs/tech-stack-handoff/PHOTO-CAPTURE-SPEC.md`、`OCR-SWITCH-FEASIBILITY.md`、`OCR-SWITCH-VERIFICATION.md`。真机 WebRTC 与腾讯云 OCR 真·调用待杨总配 Netlify 密钥+真单据联调。
+- **验证套路复用确认**：esbuild 打包 + Node 注入内存 adapter（MemStorage/WebCryptoProvider）驱动真实 domain 代码，已是第 3 次成功用于运行时验证（Vault/Store/Capture），可沉淀为 skill。

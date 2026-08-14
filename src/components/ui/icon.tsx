@@ -53,6 +53,7 @@ import {
   Search,
   Settings,
   ShieldCheck,
+  Smartphone,
   Stethoscope,
   Sun,
   Tag,
@@ -136,6 +137,7 @@ export const ICONS = {
   calendarCheck: CalendarCheck,
   settings: Settings,
   spinner: Loader2,
+  smartphone: Smartphone,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

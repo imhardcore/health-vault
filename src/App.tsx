@@ -24,6 +24,8 @@ const MedicationsPage = lazy(() => import('./pages/MedicationsPage'));
 const ReportsPage = lazy(() => import('./pages/ReportsPage'));
 const PrescriptionsPage = lazy(() => import('./pages/PrescriptionsPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+// 手机端拍照页：独立于 AppShell / LockGate，手机无 Vault（PHOTO-CAPTURE-SPEC §3.2）
+const CapturePage = lazy(() => import('./pages/CapturePage'));
 
 function RouteFallback() {
   return (
@@ -34,30 +36,53 @@ function RouteFallback() {
   );
 }
 
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/records" element={<RecordsPage />} />
+      <Route path="/records/:id" element={<RecordDetailPage />} />
+      <Route path="/meds" element={<MedicationsPage />} />
+      <Route path="/metrics" element={<MetricsPage />} />
+      <Route path="/members" element={<MembersPage />} />
+      <Route path="/settings" element={<SettingsPage />} />
+      {/* records 域的过滤视图 */}
+      <Route path="/reports" element={<ReportsPage />} />
+      <Route path="/prescriptions" element={<PrescriptionsPage />} />
+      {/* 历史路径重定向 */}
+      <Route path="/home" element={<Navigate to="/" replace />} />
+      <Route path="/medications" element={<Navigate to="/meds" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
 export default function App() {
   return (
     <>
       <RouterBridge />
-      <AppShell>
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/records" element={<RecordsPage />} />
-            <Route path="/records/:id" element={<RecordDetailPage />} />
-            <Route path="/meds" element={<MedicationsPage />} />
-            <Route path="/metrics" element={<MetricsPage />} />
-            <Route path="/members" element={<MembersPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            {/* records 域的过滤视图 */}
-            <Route path="/reports" element={<ReportsPage />} />
-            <Route path="/prescriptions" element={<PrescriptionsPage />} />
-            {/* 历史路径重定向 */}
-            <Route path="/home" element={<Navigate to="/" replace />} />
-            <Route path="/medications" element={<Navigate to="/meds" replace />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </AppShell>
+      <Routes>
+        {/* 手机端拍照页：顶层独立路由，绝不被 LockGate 挡住 */}
+        <Route
+          path="/capture"
+          element={
+            <Suspense fallback={<RouteFallback />}>
+              <CapturePage />
+            </Suspense>
+          }
+        />
+        {/* 其余页面包在 AppShell（含 LockGate 解锁模态）内 */}
+        <Route
+          path="/*"
+          element={
+            <AppShell>
+              <Suspense fallback={<RouteFallback />}>
+                <AppRoutes />
+              </Suspense>
+            </AppShell>
+          }
+        />
+      </Routes>
     </>
   );
 }

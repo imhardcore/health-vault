@@ -2,6 +2,9 @@
   command = "npm run build"
   publish = "dist"
 
+# Netlify Functions 目录（/api/analyze 等）
+functions = "netlify/functions"
+
 # SPA：客户端路由刷新回退到 index.html
 [[redirects]]
   from = "/*"

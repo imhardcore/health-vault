@@ -6,6 +6,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { reportWriteError } from '../components/forms/helpers';
 import { RECORD_KIND_META, readRecordMeta, readRecordTitle } from '../components/cards/RecordRow';
+import { CaptureDialog } from '../components/capture/CaptureDialog';
+import { ExtractResultCard } from '../components/capture/ExtractResultCard';
 import {
   Badge,
   Button,
@@ -21,6 +23,7 @@ import { deleteRecord, getRecord } from '../domain/repositories/records';
 import type { RecordPayload } from '../domain/schemas';
 import type { DecryptedRow } from '../domain/types';
 import { formatDateTime } from '../lib/format';
+import { useCaptureStore } from '../store/capture.store';
 import { useVaultStore } from '../store/vault.store';
 
 export default function RecordDetailPage() {
@@ -32,6 +35,19 @@ export default function RecordDetailPage() {
   const [row, setRow] = useState<DecryptedRow<RecordPayload> | null>(null);
   const [loading, setLoading] = useState(true);
   const [missing, setMissing] = useState(false);
+
+  // 拍照录入弹窗与识别结果确认弹窗的协同
+  const [captureOpen, setCaptureOpen] = useState(false);
+  const [resultOpen, setResultOpen] = useState(false);
+  const captureStatus = useCaptureStore((s) => s.status);
+  const captureResult = useCaptureStore((s) => s.result);
+
+  useEffect(() => {
+    if (captureStatus === 'done' && captureResult) {
+      setCaptureOpen(false);
+      setResultOpen(true);
+    }
+  }, [captureStatus, captureResult]);
 
   const load = useCallback(async () => {
     if (!id || status !== 'unlocked') return;
@@ -102,6 +118,17 @@ export default function RecordDetailPage() {
           <h1 className="truncate text-xl font-medium text-fg">{readRecordTitle(row.payload)}</h1>
           <p className="num text-sm text-muted">{formatDateTime(row.at)}</p>
         </div>
+        <Button
+          variant="soft"
+          size="sm"
+          onClick={() => {
+            useCaptureStore.getState().start(id, row.memberId);
+            setCaptureOpen(true);
+          }}
+        >
+          <Icon name="camera" size={16} />
+          手机拍照
+        </Button>
         <Badge variant="outline" icon={meta.icon}>
           {meta.label}
         </Badge>
@@ -138,6 +165,18 @@ export default function RecordDetailPage() {
           删除记录
         </Button>
       </div>
+
+      <CaptureDialog
+        open={captureOpen}
+        onOpenChange={setCaptureOpen}
+        recordId={id}
+        memberId={row.memberId}
+      />
+      <ExtractResultCard
+        open={resultOpen}
+        onOpenChange={setResultOpen}
+        memberId={row.memberId}
+      />
     </div>
   );
 }
