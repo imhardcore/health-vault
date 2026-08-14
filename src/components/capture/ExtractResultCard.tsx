@@ -6,6 +6,7 @@
  */
 import { useEffect, useState } from 'react';
 import {
+  Badge,
   Button,
   Dialog,
   DialogContent,
@@ -22,6 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
+  type IconName,
 } from '../ui';
 import { pushToast } from '../ui';
 import { reportWriteError } from '../forms/helpers';
@@ -91,6 +93,32 @@ function str(v: unknown, fallback = ''): string {
   return String(v);
 }
 
+/** 结果将归档到的分类标签（徽标用）。record 类按 subKind 细分，其余按 entity。 */
+const ARCHIVE_LABEL: Record<string, string> = {
+  medication: '用药',
+  metric: '指标',
+  outpatient: '病例',
+  inpatient: '病例',
+  imaging: '病例',
+  prescription: '处方',
+  lab: '检查报告',
+};
+
+const ARCHIVE_ICON: Record<string, IconName> = {
+  medication: 'pill',
+  metric: 'activity',
+  outpatient: 'fileText',
+  inpatient: 'fileText',
+  imaging: 'fileText',
+  prescription: 'clipboardList',
+  lab: 'flaskConical',
+};
+
+function archiveBadge(entity: CaptureEntity, subKind: string): { label: string; icon: IconName } {
+  const key = entity === 'record' ? subKind : entity;
+  return { label: ARCHIVE_LABEL[key] ?? '记录', icon: ARCHIVE_ICON[key] ?? 'fileText' };
+}
+
 interface ExtractResultCardProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -155,6 +183,8 @@ export function ExtractResultCard({
 
   const entity = result.entity;
   const subKind = str(edited.subKind ?? edited.category, 'outpatient');
+  // 随 subKind 实时变化（用户在下方「记录类型」选择时会触发重渲染）
+  const { label: archiveLabel, icon: archiveIcon } = archiveBadge(entity, subKind);
 
   return (
     <Dialog open={open} onOpenChange={(v) => (v ? onOpenChange(true) : handleCancel())}>
@@ -170,6 +200,12 @@ export function ExtractResultCard({
             请核对并修正以下字段，确认后写入档案。置信度 {Math.round((result.confidence ?? 0) * 100)}%。
           </DialogDescription>
         </DialogHeader>
+
+        <div className="mb-space-4">
+          <Badge variant="accent" icon={archiveIcon}>
+            将归档至：{archiveLabel}
+          </Badge>
+        </div>
 
         <div className="flex flex-col gap-space-4">
           {/* 用药 */}

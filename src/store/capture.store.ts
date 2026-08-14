@@ -71,6 +71,8 @@ interface CaptureState {
   stop: () => void;
   /** 确认或放弃结果后，复位全部状态 */
   consume: () => void;
+  /** 本机直传：直接识别 dataURL 并写入 result（不跨网、不落 OPFS 附件）。失败置 error。 */
+  analyzeDirect: (dataUrl: string, memberId: string) => Promise<void>;
 }
 
 export const useCaptureStore = create<CaptureState>((set, get) => ({
@@ -161,6 +163,17 @@ export const useCaptureStore = create<CaptureState>((set, get) => ({
     clearPeer();
     if (get().status === 'waiting' || get().status === 'receiving') {
       set({ status: 'idle' });
+    }
+  },
+
+  async analyzeDirect(dataUrl: string, _memberId: string) {
+    try {
+      const result = await analyzeImage(dataUrl);
+      // 本机直传不跨网、不落 OPFS 附件，故 attachmentId 置 null；
+      // 由 ExtractResultCard 在确认写库时按需（record 类且存在附件时）回填。
+      set({ status: 'done', result, attachmentId: null });
+    } catch (err) {
+      set({ status: 'error', error: err instanceof Error ? err.message : '识别失败' });
     }
   },
 

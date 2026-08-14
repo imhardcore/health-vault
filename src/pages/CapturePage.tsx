@@ -17,6 +17,8 @@ export default function CapturePage() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const peerRef = useRef<Peer | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const settledRef = useRef(false);
 
   const [camReady, setCamReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -46,8 +48,19 @@ export default function CapturePage() {
       stream?.getTracks().forEach((t) => t.stop());
       peerRef.current?.destroy();
       peerRef.current = null;
+      if (timeoutRef.current != null) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
     };
   }, [session]);
+
+  function clearConnectTimeout(): void {
+    if (timeoutRef.current != null) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+  }
 
   async function handleCapture(): Promise<void> {
     const video = videoRef.current;
@@ -78,24 +91,54 @@ export default function CapturePage() {
         try {
           setSending(true);
           setError(null);
+          settledRef.current = false;
           const peer = new Peer();
           peerRef.current = peer;
+
           peer.on('error', (e) => {
+            settledRef.current = true;
             setError(e?.message ?? '连接失败');
             setSending(false);
+            clearConnectTimeout();
           });
+
           const conn = peer.connect(session, { reliable: true });
+
           conn.on('open', () => {
-            conn.send(blob);
-            setSent(true);
-            setSending(false);
-            // 发送完成后稍候销毁，确保对端收妥
-            window.setTimeout(() => peer.destroy(), 1500);
+            settledRef.current = true;
+            clearConnectTimeout();
+            try {
+              conn.send(blob);
+              setSent(true);
+              setSending(false);
+              // 发送完成后稍候销毁，确保对端收妥
+              window.setTimeout(() => peer.destroy(), 1500);
+            } catch {
+              setError('照片发送失败，请重试');
+              setSending(false);
+            }
           });
+
           conn.on('error', () => {
+            settledRef.current = true;
             setError('发送失败，请重试');
             setSending(false);
+            clearConnectTimeout();
           });
+
+          // ~20s 超时兜底：跨网无 TURN 时连接会静默挂起，卡在「发送中…」永不结束
+          timeoutRef.current = setTimeout(() => {
+            if (settledRef.current) return;
+            settledRef.current = true;
+            setError('连接超时，请改用本机上传或重试');
+            setSending(false);
+            try {
+              peer.destroy();
+            } catch {
+              /* 已销毁则忽略 */
+            }
+            peerRef.current = null;
+          }, 20000);
         } catch (e) {
           setError(e instanceof Error ? e.message : '发送失败');
           setSending(false);
@@ -109,6 +152,7 @@ export default function CapturePage() {
   function handleRetake(): void {
     setSent(false);
     setError(null);
+    clearConnectTimeout();
   }
 
   return (
@@ -129,9 +173,14 @@ export default function CapturePage() {
         ) : null}
 
         {error ? (
-          <Notice tone="danger" icon="alertTriangle">
-            {error}
-          </Notice>
+          <>
+            <Notice tone="danger" icon="alertTriangle">
+              {error}
+            </Notice>
+            <Notice tone="info" icon="smartphone">
+              跨网连接不稳定时，可在桌面端「今日概览」点「拍照上传」→「本机上传」直接拍照或选图，无需手机扫码回传。
+            </Notice>
+          </>
         ) : null}
 
         {sent ? (

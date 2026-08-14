@@ -171,6 +171,7 @@ export default function RecordDetailPage() {
         onOpenChange={setCaptureOpen}
         recordId={id}
         memberId={row.memberId}
+        defaultTab="qr"
       />
       <ExtractResultCard
         open={resultOpen}

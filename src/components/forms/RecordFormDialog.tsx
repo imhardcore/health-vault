@@ -246,7 +246,7 @@ export function RecordFormDialog({
             <Textarea id="rec-note" rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
           </Field>
 
-          <Field label="附件" htmlFor="rec-files" help="图片、PDF、检验报告等，创建后将以 AES-GCM 加密写入本机">
+          <Field label="附件" htmlFor="rec-files" help="图片、PDF、检查报告等，创建后将以 AES-GCM 加密写入本机">
             <input
               ref={fileRef}
               id="rec-files"

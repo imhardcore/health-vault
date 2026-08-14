@@ -67,7 +67,7 @@ export function GlobalSearch() {
               className="pointer-events-none absolute left-space-3 top-1/2 -translate-y-1/2 text-meta"
             />
             <Input
-              aria-label="搜索病历、检验报告与处方"
+              aria-label="搜索病历、检查报告与处方"
               placeholder="搜索标题 / 医院 / 医生"
               value={keyword}
               disabled={status !== 'unlocked'}

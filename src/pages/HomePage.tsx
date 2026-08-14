@@ -1,9 +1,9 @@
 /**
  * HomePage（FRONTEND-SPEC §3.3）——等高网格首页。
- * 六张 UCard：今日用药 / 近期就诊安排 / 指标概览 / 近期病历 / 检验报告 / 近期处方。
+ * 六张 UCard：今日用药 / 近期就诊安排 / 指标概览 / 近期病历 / 检查报告 / 近期处方。
  * 全部数据经 useLiveRecords（domain 四值），不在页面里查库或解密。
  */
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { TrendChart } from '../components/charts/TrendChart';
 import { buildMetricSeries, computeDelta } from '../components/charts/metric-series';
 import { MedRow } from '../components/cards/MedRow';
@@ -15,7 +15,10 @@ import { MetricFormDialog } from '../components/forms/MetricFormDialog';
 import { RecordFormDialog } from '../components/forms/RecordFormDialog';
 import { VisitFormDialog } from '../components/forms/VisitFormDialog';
 import { useEqualRowHeight } from '../components/layout/useEqualRowHeight';
+import { CaptureDialog } from '../components/capture/CaptureDialog';
+import { ExtractResultCard } from '../components/capture/ExtractResultCard';
 import { Button, Chip, Chips, EmptyState, Icon, Notice, SkeletonList, Status } from '../components/ui';
+import { useCaptureStore } from '../store/capture.store';
 import { useCurrentMemberId, useLiveRecords } from '../data/useLiveRecords';
 import { useNavigate } from '../data/useRoute';
 import type {
@@ -42,6 +45,19 @@ export default function HomePage() {
 
   const [metricKind, setMetricKind] = useState<MetricKindValue>('bp');
   const [dialog, setDialog] = useState<'record' | 'med' | 'metric' | 'visit' | null>(null);
+
+  // 拍照上传：CaptureDialog（本机上传）与识别结果确认卡 ExtractResultCard 的协同
+  const [captureOpen, setCaptureOpen] = useState(false);
+  const [resultOpen, setResultOpen] = useState(false);
+  const captureStatus = useCaptureStore((s) => s.status);
+  const captureResult = useCaptureStore((s) => s.result);
+
+  useEffect(() => {
+    if (captureStatus === 'done' && captureResult) {
+      setCaptureOpen(false);
+      setResultOpen(true);
+    }
+  }, [captureStatus, captureResult]);
 
   const upcomingVisits = useMemo(() => {
     const from = startOfDay(Date.now());
@@ -94,6 +110,10 @@ export default function HomePage() {
         <Button variant="primary" size="sm" onClick={() => setDialog('record')} disabled={!memberId}>
           <Icon name="filePlus" size={16} />
           记一笔
+        </Button>
+        <Button variant="secondary" size="sm" onClick={() => setCaptureOpen(true)} disabled={!memberId}>
+          <Icon name="camera" size={16} />
+          拍照上传
         </Button>
       </header>
 
@@ -246,9 +266,9 @@ export default function HomePage() {
           )}
         </UCard>
 
-        {/* 检验报告 */}
+        {/* 检查报告 */}
         <UCard
-          title="检验报告"
+          title="检查报告"
           icon="testTube"
           count={labRecords.length}
           className={CARD_CLASS}
@@ -266,7 +286,7 @@ export default function HomePage() {
           {records.loading ? (
             <SkeletonList rows={3} />
           ) : labRecords.length === 0 ? (
-            <EmptyState icon="flaskConical" title="暂无检验报告" />
+            <EmptyState icon="flaskConical" title="暂无检查报告" />
           ) : (
             <ul className="flex flex-col">
               {labRecords.map((row) => (
@@ -331,6 +351,19 @@ export default function HomePage() {
         open={dialog === 'visit'}
         onOpenChange={(open) => setDialog(open ? 'visit' : null)}
         memberId={memberId}
+      />
+
+      <CaptureDialog
+        open={captureOpen}
+        onOpenChange={setCaptureOpen}
+        recordId={null}
+        memberId={memberId}
+        defaultTab="local"
+      />
+      <ExtractResultCard
+        open={resultOpen}
+        onOpenChange={setResultOpen}
+        memberId={memberId ?? ''}
       />
     </div>
   );

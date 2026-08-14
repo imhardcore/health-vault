@@ -223,7 +223,7 @@ export function AttachmentManager({ recordId, memberId }: AttachmentManagerProps
       >
         <p className="flex items-center justify-center gap-space-2 px-space-3 py-space-4 text-xs text-meta">
           <Icon name="upload" size={14} />
-          点击「添加附件」或拖拽文件到此处（图片、PDF、检验报告等）
+          点击「添加附件」或拖拽文件到此处（图片、PDF、检查报告等）
         </p>
       </div>
 
