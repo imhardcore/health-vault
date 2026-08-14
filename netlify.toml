@@ -5,6 +5,13 @@
 # Netlify Functions 目录（/api/analyze 等）
 functions = "netlify/functions"
 
+# 函数路由：将 /api/* 转发到 Netlify Functions（默认挂在 /.netlify/functions/*）
+# 必须放在 SPA 兜底之前，否则 /api/analyze 会被 /* 截胡成首页
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
 # SPA：客户端路由刷新回退到 index.html
 [[redirects]]
   from = "/*"
