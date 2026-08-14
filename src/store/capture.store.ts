@@ -58,6 +58,17 @@ function blobToDataUrl(blob: Blob): Promise<string> {
   });
 }
 
+async function dataUrlToBytes(dataUrl: string): Promise<{ bytes: Uint8Array; mime: string }> {
+  const comma = dataUrl.indexOf(',');
+  const header = comma >= 0 ? dataUrl.slice(0, comma) : '';
+  const b64 = comma >= 0 ? dataUrl.slice(comma + 1) : '';
+  const mime = /data:([^;]+)/.exec(header)?.[1] ?? 'image/jpeg';
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return { bytes, mime };
+}
+
 interface CaptureState {
   status: CaptureStatus;
   qrDataUrl: string | null;
@@ -166,12 +177,21 @@ export const useCaptureStore = create<CaptureState>((set, get) => ({
     }
   },
 
-  async analyzeDirect(dataUrl: string, _memberId: string) {
+  async analyzeDirect(dataUrl: string, memberId: string) {
     try {
       const result = await analyzeImage(dataUrl);
-      // 本机直传不跨网、不落 OPFS 附件，故 attachmentId 置 null；
-      // 由 ExtractResultCard 在确认写库时按需（record 类且存在附件时）回填。
-      set({ status: 'done', result, attachmentId: null });
+      // 本机直传：识别成功后才把原图加密落 OPFS 留存，避免失败产生孤儿附件。
+      // ExtractResultCard 确认写库时会自动把 attachmentId 回挂到新建记录。
+      const { bytes, mime } = await dataUrlToBytes(dataUrl);
+      const filename = `capture-${Date.now()}.jpg`;
+      const attachment = await addAttachment({
+        memberId,
+        recordId: null,
+        filename,
+        mime,
+        plaintext: bytes,
+      });
+      set({ status: 'done', result, attachmentId: attachment.id });
     } catch (err) {
       set({ status: 'error', error: err instanceof Error ? err.message : '识别失败' });
     }
