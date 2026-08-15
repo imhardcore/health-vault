@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "serve:local": "tsx server/hono/index.ts",
+    "serve:local:watch": "tsx watch server/hono/index.ts"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.1.1",
@@ -40,13 +42,17 @@
     "zustand": "^4.5.5"
   },
   "devDependencies": {
+    "@hono/node-server": "^2.1.1",
     "@types/node": "^20.14.15",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.20",
+    "dotenv": "^17.4.2",
+    "hono": "^4.13.2",
     "postcss": "^8.4.45",
     "tailwindcss": "^3.4.11",
+    "tsx": "^4.23.12",
     "typescript": "^5.5.4",
     "vite": "^5.4.5",
     "vite-plugin-pwa": "^0.20.5"
